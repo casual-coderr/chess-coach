@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#262421">
+  <title>Chess Coach</title>
+  <link rel="icon" href="pieces/wN.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <div id="shell">
+    <header class="topbar">
+      <div class="brand"><img src="pieces/wN.svg" alt=""><span id="top-title">Chess Coach</span></div>
+      <button class="icon-btn" id="btn-settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="tab active" id="tab-home"></section>
+      <section class="tab" id="tab-games"></section>
+      <section class="tab" id="tab-puzzles"></section>
+      <section class="tab" id="tab-insights"></section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="Main">
+      <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg><span>Home</span></button>
+      <button data-tab="games"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.8 9.1 8z"/></svg><span>Review</span></button>
+      <button data-tab="puzzles"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a7 7 0 110 14 7 7 0 010-14zm0 3.500a3.500 3.500 0 100 7 3.500 3.500 0 000-7z"/></svg><span>Train</span></button>
+      <button data-tab="insights"><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10zM10.5 20V4h3v16zM17 20v-7h3v7z"/></svg><span>Insights</span></button>
+    </nav>
+  </div>
+
+  <!-- Game review (full screen) -->
+  <section class="overlay" id="review" hidden>
+    <div class="ov-head">
+      <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+      <h2 class="ov-title">Game review</h2>
+      <button class="icon-btn" id="rv-flip" aria-label="Flip board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button>
+    </div>
+    <div class="review-grid">
+      <div class="review-board-area">
+        <div class="player-strip" id="rv-top-player"></div>
+        <div class="board-row">
+          <div class="eval-bar" id="eval-bar"><div class="eval-fill" id="eval-fill"></div><span class="eval-text" id="eval-text"></span></div>
+          <div class="board-frame"><div class="board" id="review-board"></div></div>
+        </div>
+        <div class="player-strip" id="rv-bottom-player"></div>
+        <footer class="review-nav board-nav">
+          <button class="nav-btn" id="rv-first" aria-label="Start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+          <button class="nav-btn" id="rv-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-8 7 8 7"/></svg></button>
+          <button class="nav-btn primary" id="rv-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l8 7-8 7"/></svg></button>
+          <button class="nav-btn" id="rv-last" aria-label="End"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+        </footer>
+      </div>
+      <aside class="review-panel">
+        <div class="review-progress" id="rv-progress" hidden>
+          <div class="rv-progress-label" id="rv-progress-label">Starting Stockfish…</div>
+          <div class="rv-progress-bar"><div id="rv-progress-fill"></div></div>
+        </div>
+        <div class="seg rv-tabs" id="rv-tabs">
+          <button data-rvtab="coach" class="on">Coach</button>
+          <button data-rvtab="summary">Summary</button>
+          <button data-rvtab="moves">Moves</button>
+        </div>
+        <div class="review-body" id="rv-body">
+          <div class="coach" id="rv-coach">
+            <div class="coach-row">
+              <div class="coach-badge" id="rv-coach-badge"></div>
+              <div class="coach-text">
+                <div class="coach-line" id="rv-coach-line">Step through the moves to see how you played.</div>
+                <div class="coach-sub" id="rv-coach-sub"></div>
+              </div>
+              <div class="coach-eval" id="rv-coach-eval"></div>
+            </div>
+            <div class="coach-points" id="rv-points"></div>
+            <div class="best-line" id="rv-bestline"></div>
+          </div>
+          <div class="think" id="rv-think"></div>
+          <div class="key-nav" id="rv-keynav"></div>
+          <svg class="eval-graph" id="rv-graph" preserveAspectRatio="none"></svg>
+          <div class="rv-summary" id="rv-summary"></div>
+          <div class="rv-opening" id="rv-opening"></div>
+          <div class="move-list" id="rv-moves"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Puzzle player (full screen) -->
+  <section class="overlay" id="puzzle" hidden aria-label="Puzzle">
+    <div class="ov-head pz-head">
+      <button class="icon-btn" data-back aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="pz-segs" id="pz-segs" role="img"></div>
+    </div>
+    <div class="pz-main" id="pz-main">
+      <div class="board-frame"><div class="board" id="puzzle-board"></div></div>
+      <div class="pz-side-panel">
+        <div class="pz-body" id="pz-body">
+          <h1 id="pz-heading"></h1>
+          <p class="pz-line" id="pz-line"></p>
+          <div class="pz-feedback" id="pz-feedback" aria-live="polite"></div>
+          <div class="pz-cct" id="pz-cct">
+            <div class="pz-cct-row" role="group" aria-label="Think it through">
+              <button data-cct="targets" aria-pressed="false">Targets</button>
+              <button data-cct="score" aria-pressed="false">Threat score</button>
+              <button data-cct="missing" aria-pressed="false">What stops it</button>
+            </div>
+            <p id="pz-cct-note" aria-live="polite"></p>
+          </div>
+          <div class="pz-explain" id="pz-explain"></div>
+        </div>
+        <footer class="pz-actions" id="pz-actions"></footer>
+      </div>
+    </div>
+    <div class="pz-summary" id="pz-summary" hidden></div>
+  </section>
+
+  <div class="modal-layer" id="modal-layer" hidden><div class="modal" id="modal"></div></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

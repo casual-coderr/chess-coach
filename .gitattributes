@@ -1,0 +1,9 @@
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.wasm binary
+*.jar binary
+public/puzzles/pack.json -diff
+src/openings-book.json -diff
+public/stockfish/* -text linguist-vendored
+src/chess.js linguist-vendored

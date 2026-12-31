@@ -1,0 +1,7 @@
+{
+  "appId": "com.hobby.chesscoach",
+  "appName": "Chess Coach",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}

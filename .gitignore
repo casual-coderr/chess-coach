@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.apk
+*.log
+.claude/
+.vscode/
+.idea/
+.DS_Store
+scratchpad/
+*.csv.zst
+*.jks
+*.keystore
+.env*
