@@ -29,6 +29,10 @@ The thinking aids look one move ahead and the explanations are generated from en
 
 New chess.com games can take minutes or hours to appear, because chess.com updates its public game feed with a delay.
 
+## Install it
+
+Download the latest APK from [Releases](https://github.com/casual-coderr/chess-coach/releases/latest) on your Android phone and open it. Android may ask you to allow installs from your browser. If you'd rather build it yourself, read on.
+
 ## Build it from source
 
 You need [Node.js](https://nodejs.org) 24 or newer.
@@ -57,6 +61,18 @@ This creates `ChessCoach.apk`. Copy it to your phone and open it to install. And
 | `npm test` | Runs the tests |
 | `npm run build` | Builds the web version into `dist/` |
 | `npm run pack -- lichess_db_puzzle.csv.zst` | Rebuilds the puzzle pack from the [Lichess puzzle database](https://database.lichess.org/#puzzles) |
+
+### Publishing a release
+
+GitHub Actions builds the APK and publishes it when you push a version tag.
+
+1. Once per repository, add a secret called `SIGNING_KEYSTORE_BASE64` under Settings, Secrets and variables, Actions. Its value is your `.android/debug.keystore` file (in your home folder) encoded as base64. Keep using the same key, or phones will refuse the update.
+2. For each release, raise `versionCode` and `versionName` in `android/app/build.gradle` and commit. Then tag that commit with the same version and push the tag:
+
+```sh
+git tag v2.3
+git push origin main v2.3
+```
 
 ## Make it yours
 
